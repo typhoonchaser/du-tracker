@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>du tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE1;
+  --warm-brown: #8B6F5E;
+  --deep-brown: #3D2B1F;
+  --amber: #D4872B;
+  --amber-light: #F5E4C8;
+  --amber-pale: #FBF3E4;
+  --teal: #4A9B8F;
+  --teal-light: #D4EDEA;
+  --teal-pale: #EAF5F4;
+  --coral: #D4634A;
+  --coral-light: #FAE0DB;
+  --purple: #7B6BA8;
+  --purple-light: #E8E5F5;
+  --blue: #4A7EB5;
+  --blue-light: #DDE9F7;
+  --text: #2C1A0E;
+  --text-muted: #7A6154;
+  --text-faint: #B0998A;
+  --border: rgba(139,111,94,0.15);
+  --border-med: rgba(139,111,94,0.25);
+  --shadow: 0 2px 12px rgba(61,43,31,0.08);
+  --shadow-lg: 0 8px 32px rgba(61,43,31,0.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 99px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--deep-brown);
+  padding: 18px 20px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--amber-light);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-paw { font-size: 20px; }
+.date-pill {
+  font-size: 12px;
+  color: var(--warm-brown);
+  background: rgba(255,255,255,0.07);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 300;
+}
+
+/* ── NAV ── */
+.nav-bar {
+  background: var(--deep-brown);
+  padding: 0 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: rgba(250,235,200,0.45);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.nav-btn i { font-size: 15px; }
+.nav-btn.active { color: var(--amber-light); border-bottom-color: var(--amber); font-weight: 500; }
+.nav-btn:hover:not(.active) { color: rgba(250,235,200,0.75); }
+
+/* ── MAIN ── */
+.main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 100px;
+}
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 18px 18px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--deep-brown);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-title i { font-size: 17px; color: var(--warm-brown); }
+
+/* ── OVERVIEW CHIPS ── */
+.overview-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ov-chip {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.ov-num { font-size: 22px; font-weight: 500; font-family: 'Fraunces', serif; }
+.ov-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.ov-num.met   { color: var(--teal); }
+.ov-num.left  { color: var(--amber); }
+.ov-num.total { color: var(--text-muted); }
+
+/* ── FOOD ITEMS ── */
+.food-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.food-item:last-child { border-bottom: none; padding-bottom: 0; }
+.food-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.food-name { font-size: 14px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.food-status { font-size: 12px; color: var(--text-muted); }
+.food-status.done { color: var(--teal); font-weight: 500; }
+.food-status.over { color: var(--coral); font-weight: 500; }
+
+.prog-track {
+  height: 8px;
+  background: var(--cream-dark);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.45s cubic-bezier(.4,0,.2,1);
+}
+
+.food-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.adj-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-med);
+  background: var(--cream);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.adj-btn:hover { background: var(--cream-dark); border-color: var(--warm-brown); }
+.adj-btn:active { transform: scale(0.94); }
+
+.food-val-input {
+  width: 64px;
+  text-align: center;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 5px 4px;
+  -moz-appearance: textfield;
+}
+.food-val-input::-webkit-outer-spin-button,
+.food-val-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.food-val-input:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+
+.food-unit-label { font-size: 12px; color: var(--text-muted); }
+.food-goal-ref { margin-left: auto; font-size: 11px; color: var(--text-faint); }
+
+.badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+.badge.rem  { background: var(--amber-light); color: var(--amber); }
+.badge.done { background: var(--teal-light);  color: var(--teal); }
+.badge.over { background: var(--coral-light); color: var(--coral); }
+.badge.nogoal { background: var(--cream-dark); color: var(--text-faint); }
+
+/* ── WATER ── */
+.water-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--blue-light);
+  background: var(--blue-light);
+  color: var(--blue);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.water-btn.done { background: var(--teal-light); border-color: var(--teal-light); color: var(--teal); }
+.water-btn i { font-size: 20px; }
+
+/* ── LITTER ── */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+.check-row:last-child { border-bottom: none; }
+.check-box {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-med);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+.check-box.checked { background: var(--teal); border-color: var(--teal); }
+.check-box i { font-size: 13px; color: #fff; display: none; }
+.check-box.checked i { display: block; }
+.check-label { font-size: 14px; color: var(--text); flex: 1; }
+.check-time { font-size: 12px; color: var(--text-faint); }
+
+/* ── BEHAVIOUR ── */
+.beh-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.beh-chip {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-med);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text-muted);
+  transition: all 0.15s;
+  user-select: none;
+}
+.beh-chip.sel {
+  background: var(--purple-light);
+  border-color: var(--purple);
+  color: var(--purple);
+  font-weight: 500;
+}
+.beh-note {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--text);
+  resize: none;
+}
+.beh-note:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+
+/* ── BUTTONS ── */
+.primary-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 20px;
+  background: var(--deep-brown);
+  color: var(--amber-light);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.primary-btn:hover { opacity: 0.88; }
+.primary-btn:active { transform: scale(0.98); }
+
+/* ── GOALS TAB ── */
+.goals-intro {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  background: var(--amber-pale);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--amber);
+}
+
+.goal-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.goal-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.goal-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.goal-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.goal-input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.goal-input {
+  width: 78px;
+  padding: 6px 10px;
+  text-align: right;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 500;
+  -moz-appearance: textfield;
+  transition: border-color 0.2s, outline 0.2s;
+}
+.goal-input::-webkit-outer-spin-button,
+.goal-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.goal-input:focus { outline: 2px solid var(--amber); outline-offset: 1px; border-color: var(--amber); }
+.goal-unit { font-size: 12px; color: var(--text-muted); }
+
+.goal-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.goal-preview-track {
+  flex: 1;
+  height: 5px;
+  background: var(--cream-dark);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.goal-preview-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.3s ease;
+}
+.goal-preview-lbl { font-size: 11px; color: var(--text-faint); min-width: 80px; text-align: right; }
+
+.save-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--teal);
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.save-status.show { opacity: 1; }
+
+/* ── CALENDAR ── */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cal-nav-btn {
+  background: var(--cream);
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: background 0.15s;
+}
+.cal-nav-btn:hover { background: var(--cream-dark); }
+.cal-month-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--deep-brown);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-dow {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 4px 0 6px;
+  font-weight: 500;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  transition: background 0.15s;
+  color: var(--text);
+}
+.cal-day:hover { background: var(--cream-dark); }
+.cal-day.today {
+  background: var(--amber-pale);
+  border-color: var(--amber-light);
+  color: var(--amber);
+  font-weight: 600;
+}
+.cal-day.other-month { color: var(--text-faint); }
+.cal-day .log-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  position: absolute;
+  bottom: 4px;
+}
+.day-detail {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.detail-date {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--deep-brown);
+  margin-bottom: 10px;
+}
+.detail-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.d-chip {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+.d-chip.food   { background: var(--amber-light); color: var(--amber); }
+.d-chip.water  { background: var(--blue-light);  color: var(--blue); }
+.d-chip.litter { background: var(--teal-light);  color: var(--teal); }
+.d-chip.mood   { background: var(--purple-light); color: var(--purple); }
+.detail-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+.no-log { font-size: 13px; color: var(--text-faint); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--deep-brown);
+  color: var(--amber-light);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── EMPTY STATE ── */
+.empty-goals {
+  text-align: center;
+  padding: 20px 10px;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+.empty-goals i { font-size: 32px; margin-bottom: 8px; display: block; }
+</style>
+
+
+<meta name="theme-color" content="#3D2B1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="du tracker">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="logo-paw">🐾</span> du tracker</div>
+    <div class="date-pill" id="header-date"></div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="switchTab('today',this)"><i class="ti ti-sun" aria-hidden="true"></i> Today</button>
+    <button class="nav-btn" onclick="switchTab('calendar',this)"><i class="ti ti-calendar" aria-hidden="true"></i> Calendar</button>
+    <button class="nav-btn" onclick="switchTab('goals',this)"><i class="ti ti-target" aria-hidden="true"></i> Food goals</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- TODAY -->
+  <div id="tab-today" class="section active">
+
+    <!-- Food -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-bowl" aria-hidden="true"></i> Food log</div>
+      <div class="overview-row" id="overview-row"></div>
+      <div id="food-items"></div>
+    </div>
+
+    <!-- Water -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-droplet" aria-hidden="true"></i> Water</div>
+      <button class="water-btn" id="water-btn" onclick="toggleWater()">
+        <i class="ti ti-droplet" id="water-icon" aria-hidden="true"></i>
+        <span id="water-label">Mark water changed</span>
+      </button>
+    </div>
+
+    <!-- Litter -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-box" aria-hidden="true"></i> Litter tray</div>
+      <div class="check-row" onclick="toggleLitter('morning')">
+        <div class="check-box" id="litter-morning"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="check-label">Morning clean</span><span class="check-time">~8 am</span>
+      </div>
+      <div class="check-row" onclick="toggleLitter('afternoon')">
+        <div class="check-box" id="litter-afternoon"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="check-label">Afternoon clean</span><span class="check-time">~1 pm</span>
+      </div>
+      <div class="check-row" onclick="toggleLitter('evening')">
+        <div class="check-box" id="litter-evening"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="check-label">Evening clean</span><span class="check-time">~8 pm</span>
+      </div>
+    </div>
+
+    <!-- Behaviour -->
+    <div class="card">
+      <div class="card-title"><i class="ti ti-heart" aria-hidden="true"></i> Behaviour today</div>
+      <div class="beh-grid" id="beh-grid"></div>
+      <textarea class="beh-note" id="beh-note" rows="2" placeholder="Notes — vet visit, new food, vomiting…"></textarea>
+      <button class="primary-btn" onclick="saveBehaviour()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save behaviour</button>
+    </div>
+
+  </div>
+
+  <!-- CALENDAR -->
+  <div id="tab-calendar" class="section">
+    <div class="card">
+      <div class="cal-header">
+        <button class="cal-nav-btn" onclick="changeMonth(-1)"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <span class="cal-month-title" id="cal-title"></span>
+        <button class="cal-nav-btn" onclick="changeMonth(1)"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="day-detail" id="day-detail" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- FOOD GOALS -->
+  <div id="tab-goals" class="section">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-target" aria-hidden="true"></i> Daily food goals</div>
+      <p class="goals-intro">
+        Set how much your cat should eat each day. Your goals are saved automatically in your browser and will be remembered next time you open Pawlog.
+      </p>
+      <div id="goal-items"></div>
+      <button class="primary-btn" onclick="saveGoals()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save goals</button>
+      <div class="save-status" id="save-status"><i class="ti ti-circle-check" aria-hidden="true"></i> Goals saved!</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────────
+const FOODS = [
+  { key:'wet',       label:'Wet food',      unit:'g',     step:5,   color:'#4A9B8F', maxRef:300 },
+  { key:'dry',       label:'Dry food',      unit:'g',     step:5,   color:'#7B6BA8', maxRef:150 },
+  { key:'snack',     label:'Snack',         unit:'pcs',   step:1,   color:'#D4872B', maxRef:10  },
+  { key:'jelly',     label:'Jelly snack',   unit:'cup',   step:0.5, color:'#4A7EB5', maxRef:4   },
+  { key:'oral_dry',  label:'Oral dry food', unit:'g',     step:1,   color:'#7BAA4A', maxRef:50  },
+  { key:'wet_snack', label:'Wet snack',     unit:'slice', step:1,   color:'#D4634A', maxRef:8   },
+];
+
+const BEHAVIOURS = [
+  'Playful','Cuddly','Sleepy','Vocal','Hungry','Hiding',
+  'Grooming well','Vomited','Ate less','Drank well','Lethargic','Anxious'
+];
+
+// ─── STORAGE ───────────────────────────────────────────────────────────────────
+const GOALS_KEY = 'dutracker_goals_v1';
+const LOGS_KEY  = 'dutracker_logs_v1';
+
+function loadGoals() {
+  try { return JSON.parse(localStorage.getItem(GOALS_KEY)) || {}; } catch { return {}; }
+}
+function saveGoalsToStorage(g) {
+  localStorage.setItem(GOALS_KEY, JSON.stringify(g));
+}
+function loadLogs() {
+  try { return JSON.parse(localStorage.getItem(LOGS_KEY)) || {}; } catch { return {}; }
+}
+function saveLogsToStorage(l) {
+  localStorage.setItem(LOGS_KEY, JSON.stringify(l));
+}
+
+let goals = loadGoals();
+let logs  = loadLogs();
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fmtKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function getLog(k)        { return logs[k] || {}; }
+function patchLog(k, obj) { logs[k] = Object.assign(getLog(k), obj); saveLogsToStorage(logs); }
+
+// ─── HEADER DATE ───────────────────────────────────────────────────────────────
+document.getElementById('header-date').textContent =
+  new Date().toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── NAV ───────────────────────────────────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'calendar') renderCalendar();
+  if (name === 'goals')    renderGoals();
+}
+
+// ─── FOOD ──────────────────────────────────────────────────────────────────────
+function getFed(key)  { return parseFloat(getLog(todayKey())['food_' + key]) || 0; }
+function getGoal(key) { return parseFloat(goals[key]) || 0; }
+
+function renderFood() {
+  const container = document.getElementById('food-items');
+  const ovRow     = document.getElementById('overview-row');
+  container.innerHTML = '';
+
+  // overview
+  let totalG = 0, metG = 0;
+  FOODS.forEach(f => { const g = getGoal(f.key); if (g > 0) { totalG++; if (getFed(f.key) >= g) metG++; } });
+
+  if (totalG > 0) {
+    ovRow.innerHTML = `
+      <div class="ov-chip"><div class="ov-num met">${metG}</div><div class="ov-lbl">Goals met</div></div>
+      <div class="ov-chip"><div class="ov-num left">${totalG - metG}</div><div class="ov-lbl">Remaining</div></div>
+      <div class="ov-chip"><div class="ov-num total">${totalG}</div><div class="ov-lbl">Total</div></div>`;
+  } else {
+    ovRow.innerHTML = `<div style="grid-column:1/-1;font-size:13px;color:var(--text-faint);padding:4px 0;">
+      Set daily food goals in the <strong style="color:var(--amber)">Food goals</strong> tab to see progress bars.</div>`;
+  }
+
+  FOODS.forEach(f => {
+    const goal = getGoal(f.key);
+    const fed  = getFed(f.key);
+    const pct  = goal > 0 ? Math.min(100, Math.round((fed / goal) * 100)) : 0;
+    const rem  = goal > 0 ? Math.max(0, goal - fed) : 0;
+    const over = goal > 0 && fed > goal;
+
+    let statusText, statusClass, badgeClass, badgeText;
+    if (goal === 0) {
+      statusText = '—'; statusClass = ''; badgeText = 'no goal'; badgeClass = 'nogoal';
+    } else if (over) {
+      statusText = `${fed} / ${goal} ${f.unit}`; statusClass = 'over';
+      badgeText = `+${(fed - goal).toFixed(f.step < 1 ? 1 : 0)} over`; badgeClass = 'over';
+    } else if (fed >= goal) {
+      statusText = `${fed} / ${goal} ${f.unit}`; statusClass = 'done';
+      badgeText = 'Done!'; badgeClass = 'done';
+    } else {
+      statusText = `${fed} / ${goal} ${f.unit}`; statusClass = '';
+      badgeText = `${rem.toFixed(f.step < 1 ? 1 : 0)} ${f.unit} left`; badgeClass = 'rem';
+    }
+
+    const div = document.createElement('div');
+    div.className = 'food-item';
+    div.innerHTML = `
+      <div class="food-top">
+        <span class="food-name">
+          <span style="width:9px;height:9px;border-radius:50%;background:${f.color};display:inline-block;flex-shrink:0;"></span>
+          ${f.label}
+          <span class="badge ${badgeClass}">${badgeText}</span>
+        </span>
+        <span class="food-status ${statusClass}">${statusText}</span>
+      </div>
+      ${goal > 0 ? `<div class="prog-track"><div class="prog-fill" id="pf-${f.key}" style="width:${pct}%;background:${f.color}"></div></div>` : ''}
+      <div class="food-controls">
+        <button class="adj-btn" onclick="adjustFood('${f.key}',-${f.step})" aria-label="decrease">−</button>
+        <input class="food-val-input" type="number" id="fi-${f.key}" value="${fed}" min="0" step="${f.step}" onchange="setFood('${f.key}')">
+        <span class="food-unit-label">${f.unit}</span>
+        <button class="adj-btn" onclick="adjustFood('${f.key}',${f.step})" aria-label="increase">+</button>
+        ${goal > 0 ? `<span class="food-goal-ref">goal: ${goal} ${f.unit}</span>` : ''}
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function adjustFood(key, delta) {
+  const f   = FOODS.find(x => x.key === key);
+  const inp = document.getElementById('fi-' + key);
+  let v = Math.max(0, Math.round(((parseFloat(inp.value) || 0) + delta) / f.step) * f.step);
+  v = parseFloat(v.toFixed(f.step < 1 ? 1 : 0));
+  inp.value = v;
+  persistFood(key, v);
+}
+
+function setFood(key) {
+  const v = parseFloat(document.getElementById('fi-' + key).value) || 0;
+  persistFood(key, v);
+}
+
+function persistFood(key, v) {
+  patchLog(todayKey(), { ['food_' + key]: v });
+  renderFood();
+}
+
+// ─── WATER ─────────────────────────────────────────────────────────────────────
+function renderWater() {
+  const done = !!getLog(todayKey()).water;
+  const btn  = document.getElementById('water-btn');
+  document.getElementById('water-label').textContent = done ? 'Water changed ✓' : 'Mark water changed';
+  document.getElementById('water-icon').className = done ? 'ti ti-droplet-filled' : 'ti ti-droplet';
+  done ? btn.classList.add('done') : btn.classList.remove('done');
+}
+function toggleWater() {
+  const cur = !!getLog(todayKey()).water;
+  patchLog(todayKey(), { water: !cur });
+  renderWater();
+  showToast(cur ? 'Water unmarked' : 'Water changed! 💧');
+}
+
+// ─── LITTER ────────────────────────────────────────────────────────────────────
+function renderLitter() {
+  ['morning','afternoon','evening'].forEach(t => {
+    const el = document.getElementById('litter-' + t);
+    getLog(todayKey())['litter_' + t] ? el.classList.add('checked') : el.classList.remove('checked');
+  });
+}
+function toggleLitter(t) {
+  const cur = !!getLog(todayKey())['litter_' + t];
+  patchLog(todayKey(), { ['litter_' + t]: !cur });
+  renderLitter();
+}
+
+// ─── BEHAVIOUR ─────────────────────────────────────────────────────────────────
+let selectedBeh = new Set();
+function renderBehaviour() {
+  const log = getLog(todayKey());
+  selectedBeh = new Set(log.behaviours || []);
+  document.getElementById('beh-note').value = log.beh_note || '';
+  const grid = document.getElementById('beh-grid');
+  grid.innerHTML = '';
+  BEHAVIOURS.forEach(b => {
+    const chip = document.createElement('div');
+    chip.className = 'beh-chip' + (selectedBeh.has(b) ? ' sel' : '');
+    chip.textContent = b;
+    chip.onclick = () => { selectedBeh.has(b) ? selectedBeh.delete(b) : selectedBeh.add(b); chip.classList.toggle('sel'); };
+    grid.appendChild(chip);
+  });
+}
+function saveBehaviour() {
+  patchLog(todayKey(), { behaviours: Array.from(selectedBeh), beh_note: document.getElementById('beh-note').value });
+  showToast('Behaviour saved!');
+}
+
+// ─── GOALS TAB ─────────────────────────────────────────────────────────────────
+function renderGoals() {
+  const container = document.getElementById('goal-items');
+  container.innerHTML = '';
+  FOODS.forEach(f => {
+    const g   = goals[f.key] || '';
+    const div = document.createElement('div');
+    div.className = 'goal-item';
+    div.innerHTML = `
+      <div class="goal-row">
+        <span class="goal-label">
+          <span class="goal-dot" style="background:${f.color}"></span>
+          ${f.label}
+        </span>
+        <div class="goal-input-group">
+          <input class="goal-input" type="number" id="goal-${f.key}" value="${g}" placeholder="0" min="0" step="${f.step}"
+            oninput="previewGoal('${f.key}')">
+          <span class="goal-unit">${f.unit}/day</span>
+        </div>
+      </div>
+      <div class="goal-preview-row">
+        <div class="goal-preview-track">
+          <div class="goal-preview-fill" id="gpf-${f.key}" style="width:0%;background:${f.color}"></div>
+        </div>
+        <span class="goal-preview-lbl" id="gpl-${f.key}"></span>
+      </div>`;
+    container.appendChild(div);
+    previewGoal(f.key);
+  });
+  document.getElementById('save-status').classList.remove('show');
+}
+
+function previewGoal(key) {
+  const f   = FOODS.find(x => x.key === key);
+  const v   = parseFloat(document.getElementById('goal-' + key).value) || 0;
+  const pct = Math.min(100, Math.round((v / f.maxRef) * 100));
+  document.getElementById('gpf-' + key).style.width = pct + '%';
+  document.getElementById('gpl-' + key).textContent = v ? `${v} ${f.unit}/day` : '';
+}
+
+function saveGoals() {
+  FOODS.forEach(f => {
+    goals[f.key] = parseFloat(document.getElementById('goal-' + f.key).value) || 0;
+  });
+  saveGoalsToStorage(goals);
+  renderFood();
+  const status = document.getElementById('save-status');
+  status.classList.add('show');
+  setTimeout(() => status.classList.remove('show'), 3000);
+  showToast('Goals saved to your browser!');
+}
+
+// ─── CALENDAR ──────────────────────────────────────────────────────────────────
+let calY = new Date().getFullYear(), calM = new Date().getMonth();
+
+function renderCalendar() {
+  document.getElementById('cal-title').textContent =
+    new Date(calY, calM).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
+    const el = document.createElement('div'); el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
+  });
+
+  const first = new Date(calY, calM, 1).getDay();
+  const days  = new Date(calY, calM + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < first; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day other-month';
+    el.textContent = new Date(calY, calM, -first + i + 1).getDate();
+    grid.appendChild(el);
+  }
+  for (let d = 1; d <= days; d++) {
+    const key = fmtKey(calY, calM, d);
+    const log = logs[key];
+    const el  = document.createElement('div');
+    el.className = 'cal-day';
+    const isToday = calY === today.getFullYear() && calM === today.getMonth() && d === today.getDate();
+    if (isToday) el.classList.add('today');
+    const hasLog = log && (log.behaviours?.length || log.water || log.litter_morning || FOODS.some(f => (log['food_' + f.key] || 0) > 0));
+    el.innerHTML = d + (hasLog ? '<span class="log-dot"></span>' : '');
+    el.onclick = () => showDayLog(key, d);
+    grid.appendChild(el);
+  }
+  document.getElementById('day-detail').style.display = 'none';
+}
+
+function showDayLog(key, d) {
+  const log = logs[key];
+  const el  = document.getElementById('day-detail');
+  const dt  = new Date(calY, calM, d).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' });
+
+  if (!log) {
+    el.innerHTML = `<div class="detail-date">${dt}</div><p class="no-log">No log recorded for this day.</p>`;
+    el.style.display = 'block'; return;
+  }
+
+  let chips = '';
+  FOODS.forEach(f => { const v = log['food_' + f.key]; if (v) chips += `<span class="d-chip food">${f.label}: ${v} ${f.unit}</span>`; });
+  if (log.water) chips += `<span class="d-chip water">Water changed</span>`;
+  ['morning','afternoon','evening'].forEach(t => { if (log['litter_' + t]) chips += `<span class="d-chip litter">Litter – ${t}</span>`; });
+  (log.behaviours || []).forEach(b => chips += `<span class="d-chip mood">${b}</span>`);
+
+  el.innerHTML = `<div class="detail-date">${dt}</div>
+    <div class="detail-chips">${chips || '<span class="no-log">Nothing logged.</span>'}</div>
+    ${log.beh_note ? `<p class="detail-note">${log.beh_note}</p>` : ''}`;
+  el.style.display = 'block';
+}
+
+function changeMonth(dir) {
+  calM += dir;
+  if (calM > 11) { calM = 0; calY++; }
+  if (calM < 0)  { calM = 11; calY--; }
+  renderCalendar();
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────────
+renderFood();
+renderWater();
+renderLitter();
+renderBehaviour();
+</script>
+
+
+    <div style="font-size:12px;color:#8B6F5E;margin-top:2px;">Install du tracker for the best experience</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0;">
+    <button onclick="dismissInstall()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#8B6F5E;padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;">Not now</button>
+    <button onclick="doInstall()" style="background:#D4872B;border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;">Install</button>
+  </div>
+</div>
+
+
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#3D2B1F;padding:14px 20px;z-index:200;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(61,43,31,0.25);">
+  <div>
+    <div style="font-family:Fraunces,serif;font-size:14px;color:#F5E4C8;font-weight:600;">Add to Home Screen</div>
+    <div style="font-size:12px;color:#8B6F5E;margin-top:2px;">Install du tracker for the best experience</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0;">
+    <button onclick="dismissInstall()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#8B6F5E;padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;">Not now</button>
+    <button onclick="doInstall()" style="background:#D4872B;border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;">Install</button>
+  </div>
+</div>
+
+<script>
+// ── SERVICE WORKER ────────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.warn('SW error:', e));
+  });
+}
+
+// ── INSTALL PROMPT ────────────────────────────────────────────────────────────
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => {
+    const b = document.getElementById('install-banner');
+    if (b && !localStorage.getItem('du_install_dismissed')) b.style.display = 'flex';
+  }, 2000);
+});
+function doInstall() {
+  document.getElementById('install-banner').style.display = 'none';
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => deferredPrompt = null); }
+}
+function dismissInstall() {
+  document.getElementById('install-banner').style.display = 'none';
+  localStorage.setItem('du_install_dismissed', '1');
+}
+window.addEventListener('appinstalled', () => {
+  const b = document.getElementById('install-banner');
+  if (b) b.style.display = 'none';
+  deferredPrompt = null;
+});
+</script>
+</body>
+</html>
